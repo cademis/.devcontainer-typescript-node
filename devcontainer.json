@@ -1,22 +1,50 @@
-// For format details, see https://aka.ms/devcontainer.json. For config options, see the
-// README at: https://github.com/devcontainers/templates/tree/main/src/typescript-node
 {
-	"name": "Node.js & TypeScript",
-	// Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
-	"image": "mcr.microsoft.com/devcontainers/typescript-node:1-${templateOption:imageVariant}"
+    "name": "Node.js 22 & TypeScript",
+    "dockerComposeFile": "docker-compose.yml",
+    "service": "devcontainer",
+    "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
 
-	// Features to add to the dev container. More info: https://containers.dev/features.
-	// "features": {},
+    "features": {
+        "ghcr.io/devcontainers/features/git:1": {},
+        "ghcr.io/devcontainers/features/github-cli:1": {},
+        "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {}
+    },
 
-	// Use 'forwardPorts' to make a list of ports inside the container available locally.
-	// "forwardPorts": [],
+    "forwardPorts": [3000, 8080, 9229],
 
-	// Use 'postCreateCommand' to run commands after the container is created.
-	// "postCreateCommand": "yarn install",
+    "postCreateCommand": "npm install -g pnpm yarn",
 
-	// Configure tool-specific properties.
-	// "customizations": {},
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-vscode.vscode-typescript-next",
+                "bradlc.vscode-tailwindcss",
+                "esbenp.prettier-vscode",
+                "dbaeumer.vscode-eslint",
+                "ms-vscode.vscode-json",
+                "christian-kohler.path-intellisense",
+                "formulahendry.auto-rename-tag",
+                "ms-vscode.vscode-node-azure-pack",
+                "ms-playwright.playwright",
+                "ms-vscode.test-adapter-converter",
+                "orta.vscode-jest",
+                "firsttris.vscode-jest-runner",
+                "ms-vscode.js-debug-nightly",
+                "ms-vscode.references-view",
+                "usernamehw.errorlens"
+            ],
+            "settings": {
+                "typescript.updateImportsOnFileMove.enabled": "always",
+                "editor.formatOnSave": true,
+                "editor.defaultFormatter": "esbenp.prettier-vscode",
+                "editor.codeActionsOnSave": {
+                    "source.fixAll.eslint": "explicit"
+                },
+                "files.autoSave": "onFocusChange",
+                "terminal.integrated.defaultProfile.linux": "bash"
+            }
+        }
+    },
 
-	// Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.
-	// "remoteUser": "root"
+    "remoteUser": "node"
 }
